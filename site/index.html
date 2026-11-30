@@ -291,6 +291,9 @@
       cursor: pointer;
       line-height: 1;
     }
+    .hp-field { 
+      position: absolute; left: -9999px; 
+    }
   </style>
 </head>
 
@@ -314,6 +317,9 @@
   </section>
   <footer>
     <form id="contact-form" class="contact-form">
+      <div class="hp-field" aria-hidden="true">
+        <label>Company website <input type="text" name="company_website" tabindex="-1" autocomplete="off"></label>
+      </div>
       <input type="text" name="name" placeholder="Your name" required>
       <input type="email" name="email" placeholder="Your email" required>
       <textarea name="message" rows="5" placeholder="Your message" required></textarea>

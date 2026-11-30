@@ -14,13 +14,19 @@ def lambda_handler(event, context):
     email = body.get("email", "")
     message_text = body.get("message", "")
 
+    # Honeypot: the hidden field only bots fill in.
+    if body.get("company_website"):
+        return {
+            "statusCode": 200,
+            "body": json.dumps({"message": "Message sent."}),
+        }
+
     if not name or not email or not message_text:
         return{
             "statusCode": 400,
             "body": json.dumps({"message": "Please fill out all fields."}),
         }
     message = f"Name: {name}\nEmail: {email}\nMessage: {message_text}"
-    
     try:
         ses.send_email(
             Source=SENDER,
